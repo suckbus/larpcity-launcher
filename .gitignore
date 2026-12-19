@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# 本地运行产物（配置 / 便携缓存 / 下载缓存）
+LarpCityLauncher-data/
+launcher-config.json
+*.log
+
+# 界面设计稿
+*.miora
+
+# 自测产物（fake larp 二进制、临时游戏目录、下载缓存）
+_test/Larp/
+_test/Game/
+_test/build/
+_test/_cache*/
+_test/LarpDownloaded/
+_test/selftest-config.json
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

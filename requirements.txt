@@ -1,0 +1,6 @@
+# Runtime (only needed to run from source: python app.py)
+pythonnet==3.2.1
+
+# Build only (python build.py / selftest double)
+pyinstaller==6.22.3
+# Tested with Python 3.13.12 on Windows 10/11 x64

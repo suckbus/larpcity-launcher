@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  selftest:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build fake larp binary
+        run: python -m PyInstaller --noconfirm --onefile --console --distpath _test/Larp/bin --workpath _test/build --specpath _test/build --name larp _test/fake_larp.py -y
+      - name: Backend self-tests
+        run: python _test/selftest.py
+      - name: Update self-tests
+        run: python _test/selftest_updates.py
